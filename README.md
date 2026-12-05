@@ -1,62 +1,156 @@
-# 🦉 OBaseConv
+<h1 align="center">🦉 OBaseConv</h1>
+
+<p align="center"><b>Base Converter &amp; Encoding Lab</b><br/>
+number bases · encode/decode (base64/58/hex…) · auto-detect · unwrap · multi-step recipes</p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Platform-Linux-0a0c10?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Category-Security-blue?style=flat-square"/>
-  <img src="https://img.shields.io/badge/License-Proprietary-orange?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Part%20of-OwlSec%20Toolkit-7b5ea7?style=flat-square"/>
-  <img src="https://img.shields.io/badge/Version-1.0-cyan?style=flat-square"/>
+  <img src="https://img.shields.io/badge/Platform-Linux-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Category-OCore-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/License-GPL--3.0-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Go-1.22%2B-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000"/>
+  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000"/>
 </p>
 
-> **OBaseConv** — part of the OwlSec Toolkit.
+<p align="center">
+  <a href="https://github.com/owlsecx/OBaseConv/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://owlsec.org"><b>owlsec.org</b></a>
+</p>
 
 ---
 
-> ⚠️ **AUTHORISED USE ONLY** — Use only on systems you own or have explicit written permission to test. Unauthorised use is illegal.
+> ⚠️ **AUTHORISED USE ONLY** — Decode only data you are authorised to handle. OBaseConv runs fully offline; nothing leaves your machine. Unauthorised use is illegal.
 
 ---
 
 ## 📌 Overview
 
-OBaseConv handles number bases and data encodings in one tool. It converts numbers between any base from 2 to 62, encodes and decodes 24 formats from hex and Base64 to Ascii85 and uuencode, and auto-detects unknown encodings. It can peel off nested encodings layer by layer and run CyberChef-style recipe chains.
+> 🔓 **OBaseConv is fully open source.** The complete source code is published in this
+> repository under the GNU GPL-3.0. Nothing is hidden: read it, build it, audit it.
+
+OBaseConv is a conversion and encoding workbench. It shows a number in every
+base and converts between bases 2–62, encodes and decodes across many codecs
+(base64, base58, hex and more), auto-detects an unknown blob's encoding, peels
+nested encodings, and runs multi-step recipes like `b64d,gunzip`. It also does
+integer↔bytes, IEEE-754 float bits, Unicode code points and big-integer bitwise
+maths.
+
+---
+
+## 💭 Why I built this
+
+CTF and malware triage are full of "what even is this string" moments:
+base64-of-gzip-of-hex, a number that's secretly a float's bits, a blob in some
+base58 variant. CyberChef is great but it's a browser and a mouse; I wanted the
+same peel-the-layers power on the command line and offline, with an auto-detect
+that ranks the likely encodings and an `--unwrap` that just keeps decoding until
+it stops looking encoded. That is OBaseConv.
 
 ---
 
 ## ✨ Features
 
-- Number conversion across bases 2–62 with 0x/0b/0o prefixes, negatives, two's complement (8–128 bit) and popcount
-- 24 encodings: hex variants, C array, Base32/45/58/62/64/64url, Ascii85, Z85, URL, HTML, Unicode escapes, quoted-printable, uuencode
-- Auto-detect ranks every decoder by confidence, and unwrap peels nested encodings
-- Recipe chains such as b64d,gunzip,hexe,xor:key,rot13
-- Integer ↔ bytes (endianness and widths), IEEE-754 floats, Unicode inspector and big-integer bitwise calculator
-- File encode/decode and a scripting CLI (--json, --raw, stdin)
+- **Number in every base** and base **2–62** conversion
+- **Encode / decode** across many formats (`--encode all`, `--decode auto`)
+- **Auto-detect** — rank the likely encodings of a blob
+- **Unwrap** nested encodings; **recipes** (`--chain b64d,gunzip`)
+- Integer ↔ **bytes** (width-aware), hex → **ints/floats**, **IEEE-754** bits
+- Unicode **code points**, big-integer **bitwise / arithmetic** calc
+- Input from argument, `--file` or stdin; raw output to `--out`; JSON mode
+- Interactive menu + CLI
 
 ---
 
 ## ⚙️ Requirements
 
 - **Linux**
-- **No Python installation needed** — runs as a standalone executable
+- From source: Go 1.22 or newer (standard library only)
+
+---
+
+## 📥 Install / Download
+
+**Prebuilt Linux x86-64 binary** — download `OBaseConv` from the
+[v1.0 release](https://github.com/owlsecx/OBaseConv/releases/tag/v1.0):
+
+```bash
+chmod +x OBaseConv
+./OBaseConv
+```
+
+**From source:**
+
+```bash
+git clone https://github.com/owlsecx/OBaseConv.git
+cd OBaseConv
+go build -o OBaseConv .
+./OBaseConv
+```
 
 ---
 
 ## 🚀 Usage
 
 ```bash
-./OBaseConv                                  # interactive menu
-./OBaseConv --num 0xdeadbeef
-./OBaseConv --detect "SGVsbG8gT3ds"
-./OBaseConv --unwrap < blob.txt
-./OBaseConv --chain 'b64d,gunzip' --file payload.txt
+OBaseConv                                  # interactive menu
+OBaseConv --num 255 --from 10
+OBaseConv --decode auto "SGVsbG8gd29ybGQ="
+OBaseConv --detect "<mystery blob>"
+OBaseConv --chain b64d,gunzip --file blob.txt
+OBaseConv --float 3.14159
 ```
 
-Run `./OBaseConv --help` for the full list of options.
+---
+
+## 🗂️ Project layout
+
+A single Go module (`package main`), standard library only:
+
+```
+app.go
+banner.go
+bits.go
+cli.go
+codecs.go
+config.go
+doc.go
+format.go
+help.go
+input.go
+main.go
+modules.go
+numbers.go
+recipes.go
+settings.go
+transform.go
+ui.go
+```
+
+---
+
+## 🔍 Transparency
+
+OBaseConv is fully open source: the complete code is in this repository, so you can read
+exactly what it does. **No telemetry, no analytics, no licence check-in.** It uses
+only the Go standard library. Verify it yourself — read the source.
+
+Release signing, GPL compliance and vulnerability reporting:
+[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+
+---
+
+## 🤝 Feedback
+
+Found a bug or have an idea? Open an
+[issue](https://github.com/owlsecx/OBaseConv/issues). Pull requests are welcome.
 
 ---
 
 ## 📦 Part of OwlSec Toolkit
 
-This tool is part of the **OwlSec** suite — a collection of 275+ security and privacy tools.
+OBaseConv is part of the **OwlSec Toolkit**: 275+ original security and privacy tools,
+shipped in [Owl OS](https://github.com/owlsecx/owl-os).
 
 🔗 [owlsec.org](https://owlsec.org)
 
@@ -64,23 +158,6 @@ This tool is part of the **OwlSec** suite — a collection of 275+ security and 
 
 ## ©️ License
 
-Proprietary — © 2026 Owlsec LLC. All rights reserved.
+© 2026 Khaled.s.Haddad / Owlsec LLC
 
-*Tools are distributed as pre-built executables. Source code is proprietary.*
-
----
-
-## 🔍 Verification & Transparency
-
-This tool is closed-source. These files let you see exactly what is inside it,
-without the source:
-
-- [`SBOM.cdx.json`](SBOM.cdx.json) — CycloneDX inventory: SHA-256 of this
-  binary, the Go toolchain version it was built with, and every bundled
-  component with its exact version and license. Feed it to Grype, Trivy or
-  Dependency-Track to audit our dependencies for CVEs yourself.
-- [`THIRD-PARTY-NOTICES.md`](THIRD-PARTY-NOTICES.md) — the full license text
-  of every third-party component, extracted from this binary.
-
-Release signing, GPL compliance and vulnerability reporting:
-[**TRUST.md**](https://github.com/owlsecx/owl-os/blob/main/TRUST.md)
+Released under the [GNU General Public License v3.0](LICENSE).
