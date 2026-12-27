@@ -33,6 +33,7 @@ func cliUsage() {
 	u.F("--chars TEXT", "Unicode code points of TEXT")
 	u.F("--calc 'A op B'", "Big-integer bitwise / arithmetic")
 	u.F("--list", "List every encoding format")
+	u.F("--batch FILE", "Auto-detect & decode every line of a file into a table")
 	u.H("Options")
 	u.F("--from BASE", "Input base (default auto)")
 	u.F("--to BASE", "Output base for --radix")
@@ -65,9 +66,11 @@ func cliMain(args []string) int {
 	var (
 		num, radix, encode, decode, chain, toBytes, ints, float, chars, calc string
 		fromS, toS, file, out, saveFile                                      string
+		batch                                                                string
 		detectF, unwrapF, list, hexIn, raw, jsonOut, noCol, version, help    bool
 		width                                                                int
 	)
+	fs.StringVar(&batch, "batch", "", "")
 	fs.StringVar(&num, "num", "", "")
 	fs.StringVar(&radix, "radix", "", "")
 	fs.StringVar(&encode, "encode", "", "")
@@ -119,6 +122,8 @@ func cliMain(args []string) int {
 		}
 		table([]string{"Format", "Aliases", "Description"}, rows, []string{cGreen, cDim, cWhite})
 		return 0
+	case batch != "":
+		return runBatchDecode(batch)
 	}
 	from, err := parseBase(fromS)
 	if err != nil {

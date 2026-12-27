@@ -7,7 +7,7 @@ import (
 
 const (
 	appName    = "OBaseConv"
-	appVersion = "1.0"
+	appVersion = "2.0.0"
 	appAuthor  = "khaled.s.haddad"
 	appWebsite = "owlsec.org"
 	appTagline = "Base Converter & Encoding Lab"

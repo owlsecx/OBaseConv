@@ -10,11 +10,11 @@ number bases · encode/decode (base64/58/hex…) · auto-detect · unwrap · mul
   <img src="https://img.shields.io/badge/Go-1.22%2B-0a0a0a?style=flat-square&labelColor=b30000" alt="Go 1.22+"/>
   <img src="https://img.shields.io/badge/Deps-stdlib%20only-0a0a0a?style=flat-square&labelColor=b30000" alt="Deps stdlib only"/>
   <img src="https://img.shields.io/badge/OwlSec-Toolkit-0a0a0a?style=flat-square&labelColor=b30000" alt="OwlSec Toolkit"/>
-  <img src="https://img.shields.io/badge/Version-1.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 1.0"/>
+  <img src="https://img.shields.io/badge/Version-2.0.0-0a0a0a?style=flat-square&labelColor=b30000" alt="Version 2.0.0"/>
 </p>
 
 <p align="center">
-  <a href="https://github.com/owlsecx/OBaseConv/releases/tag/v1.0"><b>⬇️ Download v1.0</b></a> ·
+  <a href="https://github.com/owlsecx/OBaseConv/releases/tag/v2.0.0"><b>⬇️ Download v2.0.0</b></a> ·
   <a href="https://owlsec.org"><b>owlsec.org</b></a>
 </p>
 
@@ -54,6 +54,8 @@ it stops looking encoded. That is OBaseConv.
 - **Number in every base** and base **2–62** conversion
 - **Encode / decode** across many formats (`--encode all`, `--decode auto`)
 - **Auto-detect** — rank the likely encodings of a blob
+- **Batch auto-decode** — `--batch FILE` detects and decodes every line of a file
+  into one table (format, confidence and decoded preview per line)
 - **Unwrap** nested encodings; **recipes** (`--chain b64d,gunzip`)
 - Integer ↔ **bytes** (width-aware), hex → **ints/floats**, **IEEE-754** bits
 - Unicode **code points**, big-integer **bitwise / arithmetic** calc
@@ -72,7 +74,7 @@ it stops looking encoded. That is OBaseConv.
 ## 📥 Install / Download
 
 **Prebuilt Linux x86-64 binary** — download `OBaseConv` from the
-[v1.0 release](https://github.com/owlsecx/OBaseConv/releases/tag/v1.0):
+[v2.0.0 release](https://github.com/owlsecx/OBaseConv/releases/tag/v2.0.0):
 
 ```bash
 chmod +x OBaseConv
@@ -97,6 +99,7 @@ OBaseConv                                  # interactive menu
 OBaseConv --num 255 --from 10
 OBaseConv --decode auto "SGVsbG8gd29ybGQ="
 OBaseConv --detect "<mystery blob>"
+OBaseConv --batch blobs.txt                # auto-decode every line of a file
 OBaseConv --chain b64d,gunzip --file blob.txt
 OBaseConv --float 3.14159
 ```
